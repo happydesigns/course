@@ -17,7 +17,7 @@ export function createPreviewContent(sourceDir: string) {
     basePath: "/api/course-preview",
     source: withSnapshot(source,
       () => import("nitropack/runtime").then(({ useStorage }) => useStorage("assets:course-preview").getItem("coursePreview/snapshot.json"))),
-    markdown: { autoClose: false, plugins: [toc({ depth: 2 }), shiki({ languages: [abap], transformers: [courseInputHighlighting()] })] },
+    markdown: { autoClose: false, headingIds: "nested", plugins: [toc({ depth: 2 }), shiki({ languages: [abap], transformers: [courseInputHighlighting()] })] },
     onError: "throw"
   });
 }
