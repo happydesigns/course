@@ -19,7 +19,7 @@
     "@iconify-json/material-icon-theme": "^1.2.74",
     "@iconify-json/simple-icons": "^1.2.101",
     "@iconify-json/vscode-icons": "^1.2.94",
-    "@nuxt/ui": "^4.12.0",
+    "@nuxt/ui": "^4.13.1",
     "comark": "0.7.0",
     "comark-content": "0.4.1",
     "nuxt": "^4.6.2",
