@@ -17,10 +17,10 @@ Runtime AI is out of scope. AI tools may assist authors during conversion, but p
 
 ## Requirements
 
-- Node.js 22.19+, 24.11+, or 26+ (Node.js 24 LTS recommended)
+- Node.js 22.22.3+, 24.15+, or 26+ (Node.js 24 LTS recommended)
 - pnpm 11
-- Nuxt 4.5+
-- Nuxt UI 4.12+
+- Nuxt 4.5+ for hosts; the workspace and playground use Nuxt 4.7.1
+- Nuxt UI 4.13.1+
 - Comark 0.7.0 and Comark Content 0.4.1
 
 ## Nuxt quick start
