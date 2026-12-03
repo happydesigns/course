@@ -1,6 +1,6 @@
 # Comark integration
 
-Course uses native Comark nodes and metadata, with no minimark envelope. The core validator parses with Comark; the reader uses MarkdownDocument. The official @comark/nuxt module registers Markdown components and discovers Nuxt UI prose components. Only Course-specific checkpoints and code intersections are supplied explicitly.
+Course uses native Comark nodes and metadata, with no minimark envelope. The core validator parses with Comark; the reader uses MarkdownDocument. The official `@comark/vue/nuxt` module registers Markdown components and discovers Nuxt UI prose components. Only Course-specific checkpoints and code intersections are supplied explicitly.
 
 The playground and optional Academy preview each own a Comark Content instance and standard API handler. Their filesystem sources preserve the existing Markdown files and normalized course URLs. TOC and Shiki run on the server/build side. ABAP is registered through the documented Shiki plugin language option. Course resolves explicit learner input bindings before rendering; code-token interpolation also handles placeholders split across syntax tokens.
 
@@ -12,4 +12,4 @@ The published @happydesigns/ui 0.20.1 base layer still enables @nuxt/content, so
 
 References: [Nuxt rendering](https://comark.dev/rendering/nuxt), [Shiki plugin](https://comark.dev/plugins/built-in/shiki), [Comark Content with Nuxt](https://content.comark.dev/integrations/nuxt), [snapshot deployment](https://content.comark.dev/deployment/with-a-snapshot).
 
-The integration pins Comark and @comark/nuxt to 0.7.0 because Comark Content 0.4.1 declares Comark ^0.7.0. Comark 0.8 remains outside that supported range; update this set together when Content supports it. Source paths are resolved by the Nuxt configuration and passed through private runtime config, avoiding import.meta.url assumptions inside Nitro bundles.
+The integration pins Comark and its Vue renderer to 0.9.2, Comark Content to 0.6.5, and Shiki to 4.6.0. Comark Content 0.6.5 requires Comark ^0.9.1. The preview keeps nested Markdown heading IDs to preserve existing lesson links. Source paths are resolved by the Nuxt configuration and passed through private runtime config, avoiding import.meta.url assumptions inside Nitro bundles.

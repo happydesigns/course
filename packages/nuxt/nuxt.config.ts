@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   modules: [
     "@happydesigns/nuxt-variants",
     "@nuxt/ui",
-    "@comark/nuxt"
+    "@comark/vue/nuxt"
   ],
   ui: { content: true },
   variants: {

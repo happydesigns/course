@@ -19,9 +19,9 @@ Runtime AI is out of scope. AI tools may assist authors during conversion, but p
 
 - Node.js 22.22.3+, 24.15+, or 26+ (Node.js 24 LTS recommended)
 - pnpm 11
-- Nuxt 4.5+ for hosts; the workspace and playground use Nuxt 4.7.1
+- Nuxt 4.6.3+ for hosts; the workspace and playground use Nuxt 4.7.1
 - Nuxt UI 4.13.1+
-- Comark 0.7.0 and Comark Content 0.4.1
+- Comark 0.9.2 and Comark Content 0.6.5
 
 ## Nuxt quick start
 
@@ -137,7 +137,7 @@ Provide the adapter in an ancestor of `CourseReader`. Each provider owns both pe
 
 Reader components and composables under the Nuxt layer are auto-imported by Nuxt. `CourseReader` is the primary supported rendering entry point; smaller components remain composition details unless documented here.
 
-`CourseReader` also exposes a `body` slot with `{ page, data, components }`. A custom renderer must render the supplied `page.nodes` (already annotated with code-step indices and resolved inputs), pass `data` to its binding context, and register `components` for Course checkpoints and code intersections. Omitting the slot uses Comark’s `MarkdownDocument` and the prose components registered by `@comark/nuxt`.
+`CourseReader` also exposes a `body` slot with `{ page, data, components }`. A custom renderer must render the supplied `page.nodes` (already annotated with code-step indices and resolved inputs), pass `data` to its binding context, and register `components` for Course checkpoints and code intersections. Omitting the slot uses Comark’s `MarkdownDocument` and the prose components registered by `@comark/vue/nuxt`.
 
 All regular course routes, the Academy preview, and the core Markdown validator now use Comark. See [Comark integration](docs/comark.md) for deployment details and the remaining inherited UI dependency.
 
