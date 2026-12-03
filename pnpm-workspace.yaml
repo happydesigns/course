@@ -3,7 +3,7 @@ packages:
   - "packages/*"
   - "examples/*"
 overrides:
-  '@happydesigns/ui': 0.20.1
+  '@happydesigns/ui': 0.20.2
   # Align Content's component metadata tool with the optional peers required by unctx 3.
   'nuxt-component-meta@0.18.0>oxc-parser': 0.141.0
   'nuxt-component-meta@0.18.0>unplugin': 3.5.0
