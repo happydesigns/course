@@ -1,6 +1,6 @@
 {
   "name": "@happydesigns/course-nuxt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Comark reader layer for progressive technical courses.",
   "type": "module",
   "license": "MIT",
@@ -12,7 +12,7 @@
     ".": "./nuxt.config.ts",
     "./highlighting": "./highlighting.js",
     "./schemas": "./schemas/index.ts",
-    "./storage": "./app/composables/useCourseStorage.ts",
+    "./storage": "./storage.ts",
     "./types": "./app/types/course.ts",
     "./preview": "./preview/nuxt.config.ts"
   },
@@ -21,6 +21,7 @@
     "schemas",
     "highlighting.js",
     "highlighting.d.ts",
+    "storage.ts",
     "nuxt.config.ts",
     "preview"
   ],
@@ -33,30 +34,31 @@
     "test": "vitest run --pool=threads --maxWorkers=1"
   },
   "dependencies": {
-    "@comark/nuxt": "0.7.0",
+    "@comark/plugin-shiki": "0.10.1",
+    "@comark/vue": "0.10.1",
     "@happydesigns/nuxt-variants": "^0.2.0",
     "@happydesigns/ui": "0.20.2",
-    "@iconify-json/lucide": "^1.2.163",
-    "@nuxt/ui": "^4.13.1",
-    "comark": "0.7.0",
-    "comark-content": "0.4.1",
-    "shiki": "4.5.0",
+    "@iconify-json/lucide": "^1.2.165",
+    "@nuxt/ui": "^4.13.2",
+    "comark": "0.10.1",
+    "comark-content": "0.7.0",
+    "shiki": "4.6.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@happydesigns/course": "workspace:^",
-    "@nuxt/test-utils": "4.4.0",
-    "@types/node": "^22.20.7",
+    "@nuxt/test-utils": "4.5.0",
+    "@types/node": "^22.20.8",
     "@vue/test-utils": "2.6.0",
     "happy-dom": "21.0.4",
     "nuxt": "4.7.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "vue": "^3.5.46",
-    "vue-tsc": "3.3.14"
+    "vue": "^3.5.47",
+    "vue-tsc": "3.4.1"
   },
   "peerDependencies": {
-    "@happydesigns/course": "^0.1.0",
-    "nuxt": "^4.5.0"
+    "@happydesigns/course": "^0.2.0",
+    "nuxt": "^4.6.3"
   }
 }

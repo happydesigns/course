@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 import { readFile, readdir, stat } from "node:fs/promises";
 import { extname, relative, resolve } from "node:path";
-import type { CourseInput } from "./schema.js";
 import { formatValidationPath, validateCourse } from "./validation.js";
-import { validateCourseMarkdown } from "./markdown.js";
+import { validateCourseMarkdown, type CourseMarkdownMetadata } from "./markdown.js";
 
 const args = process.argv.slice(2);
 const command = args[0];
@@ -64,43 +63,41 @@ async function validateMarkdownDirectory(inputPath: string, resolvedPath: string
     throw new Error("The course directory does not contain Markdown files.");
   }
 
-  const sources = await Promise.all(
-    files.map(async (filePath) => ({
-      filePath,
-      raw: await readFile(filePath, "utf8")
-    }))
-  );
-  const preliminary = await Promise.all(
-    sources.map(({ filePath, raw }) => validateCourseMarkdown(raw, { filePath }))
-  );
-  const overview = preliminary.find((result) => result.metadata?.pageType === "course");
-  const inheritedInputs: readonly CourseInput[] = overview?.metadata?.inputs ?? [];
+  const sources = await Promise.all(files.map(async (filePath) => {
+    const raw = await readFile(filePath, "utf8");
+    const result = await validateCourseMarkdown(raw, { filePath });
+    const name = relative(resolvedPath, filePath).replaceAll("\\", "/");
+    return { name, filePath, raw, result, metadata: result.metadata };
+  }));
+  const overviews = sources.filter(source => source.metadata?.pageType === "course");
+  const overview = overviews[0];
+  const structureIssues = directoryIssues(sources, overviews);
+  for (const issue of structureIssues) {
+    console.error(`Validation failed for ${inputPath}: ${issue}`);
+  }
   let snapshotCount = 0;
   let fileCount = 0;
-  let valid = true;
+  let valid = structureIssues.length === 0;
 
   for (const source of sources) {
-    const result = await validateCourseMarkdown(source.raw, {
-      filePath: source.filePath,
-      inheritedInputs
-    });
+    // Standalone lessons defer checks for inputs declared by the overview.
+    const result = source.metadata?.pageType === "lesson" && !source.metadata.inputs
+      ? await validateCourseMarkdown(source.raw, {
+          filePath: source.filePath,
+          inheritedInputs: overview?.metadata?.inputs ?? []
+        })
+      : source.result;
     snapshotCount += result.snapshots.length;
     fileCount += result.snapshots.reduce((count, snapshot) => count + snapshot.files.length, 0);
 
     if (!result.success) {
       valid = false;
-      const displayPath = relative(resolvedPath, source.filePath).replaceAll("\\", "/");
-      console.error(`Validation failed for ${inputPath}/${displayPath}:`);
+      console.error(`Validation failed for ${inputPath}/${source.name}:`);
 
       for (const issue of result.issues) {
         console.error(`- [${issue.code}] ${formatValidationPath(issue.path)}: ${issue.message}`);
       }
     }
-  }
-
-  if (!overview?.metadata) {
-    valid = false;
-    console.error(`Validation failed for ${inputPath}: no pageType: course overview was found.`);
   }
 
   if (!valid) {
@@ -111,6 +108,48 @@ async function validateMarkdownDirectory(inputPath: string, resolvedPath: string
   console.log(
     `OK: ${inputPath} is a valid multi-page Markdown course (${files.length - 1} lesson(s), ${snapshotCount} code block(s), ${fileCount} file(s)).`
   );
+}
+
+interface DirectoryPage {
+  name: string;
+  metadata?: CourseMarkdownMetadata;
+}
+
+function directoryIssues(pages: DirectoryPage[], overviews: DirectoryPage[]): string[] {
+  if (overviews.length !== 1) {
+    const names = overviews.map(page => page.name).join(", ");
+    return [`Expected one pageType: course overview, found ${overviews.length}${names ? ` (${names})` : ""}.`];
+  }
+
+  const issues: string[] = [];
+  const overview = overviews[0]!;
+  const courseId = overview.metadata?.courseId;
+  if (pages.length > 1 && !courseId) {
+    issues.push(`${overview.name} needs a courseId shared with its lessons.`);
+  }
+
+  const positions = new Map<number, string>();
+  for (const { name, metadata } of pages) {
+    if (!metadata || metadata.pageType === "course") continue;
+    if (metadata.pageType !== "lesson") {
+      issues.push(`${name} needs pageType: lesson.`);
+      continue;
+    }
+    if (courseId && metadata.courseId !== courseId) {
+      issues.push(`${name} must use courseId: ${courseId} from ${overview.name}.`);
+    }
+    if (metadata.order === undefined) {
+      issues.push(`${name} needs a numeric order.`);
+      continue;
+    }
+    const previous = positions.get(metadata.order);
+    if (previous) {
+      issues.push(`${name} repeats order ${metadata.order} from ${previous}.`);
+    } else {
+      positions.set(metadata.order, name);
+    }
+  }
+  return issues;
 }
 
 async function findMarkdownFiles(directory: string): Promise<string[]> {

@@ -2,6 +2,8 @@ packages:
   - "playground"
   - "packages/*"
   - "examples/*"
+  # This host installs the packed artifacts outside the workspace.
+  - "!examples/nuxt-training"
 overrides:
   '@happydesigns/ui': 0.20.2
   # Align Content's component metadata tool with the optional peers required by unctx 3.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCourseLabels } from "../composables/useCourseLabels";
 import type { CourseInput } from "../types/course";
-import { courseInputOptions, createCourseInputValueSchema } from "@happydesigns/course";
+import { courseInputOptions, createCourseInputValueSchema } from "@happydesigns/course/reader";
 import { computed, ref } from "vue";
 
 const label = useCourseLabels();
