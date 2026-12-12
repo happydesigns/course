@@ -239,7 +239,7 @@ Use `skills/happydesigns-course-author` for AI-assisted conversion from existing
 
 ## Comark Reader
 
-`@happydesigns/course-nuxt` exports `courseCollectionSchema`. Applications use that schema in their own page collection and pass the queried overview, current page, and ordered lessons to `CourseReader`. The package deliberately does not choose a collection name, source glob, route, or URL prefix.
+`@happydesigns/course-nuxt/schemas` exports `courseCollectionSchema`. Applications validate page metadata and pass the overview, current page and ordered lessons to `CourseReader`. The [training example](../examples/nuxt-training) supplies its own source, routes and URL prefix.
 
 The reader resolves the `course` capability with `@happydesigns/nuxt-variants`. Structural features such as course inputs, the synchronized code stage, and the file tree can be configured or disabled through registered variant entries. Individual content remains in Markdown rather than `app.config.ts`.
 

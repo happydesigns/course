@@ -23,7 +23,7 @@ pnpm install
 | `packages/nuxt/preview` | Shared reference /courses routes, layout, course fixtures, Comark content source and Studio route metadata | Normal Course runtime defaults or production course data |
 | `playground` | Development host for the shared Course reference application | Copies of the shared catalog, reader routes or course fixtures |
 | `docs` | Authoring contract, product boundaries, conversion guidance | Duplicated live Cora policy |
-| `examples` | Small deterministic format examples | Production application logic |
+| `examples` | Small format examples and a standalone Nuxt training app | Production application logic |
 | `skills` | Source-preserving AI-assisted authoring workflow | Runtime AI behavior |
 
 Move a component to `happydesigns/ui` only when it is genuinely product-neutral. Keep Course navigation, progress, checkpoints, parameters, and project synchronization in this repository. Keep generic variant registry and resolution mechanics in `happydesigns/nuxt-variants`; Course capability names and defaults belong here.
@@ -62,7 +62,17 @@ The command covers:
 - package and playground builds
 - deterministic validation of the checked-in course examples
 
-Pull requests run the same verification plus the GitHub Pages build. Nuxt runtime tests use a minimal fixture under `packages/nuxt/test/fixtures/runtime`, separate from the reader layer and playground build directories.
+Pull requests also build the playground under its GitHub Pages base path and run both browser suites. Reproduce the checks from the repository root with the following commands in a POSIX shell.
+
+```bash
+NITRO_PRESET=github_pages NUXT_APP_BASE_URL=/course/ pnpm --filter @happydesigns/course-playground build
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+Use `pnpm test:playground` for the static build alone and `pnpm test:consumer` for the standalone app. To use an existing Chromium installation locally, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable. CI uses Playwright's matching browser.
+
+The packed test copies [the example](examples/nuxt-training) outside the workspace, runs [pnpm pack](https://pnpm.io/cli/pack) for both packages and installs them with strict peer checks. This fresh install resolves its own dependencies and requires registry access. It typechecks, exercises the dev server, builds the app, rejects an invalid lesson and tests the built server without its source content or generated input snapshot. The test uses port 4174 on loopback and removes the temporary app afterward. Workspace runtime tests use a separate fixture under `packages/nuxt/test/fixtures/runtime`.
 
 Keep TypeScript on the 6.x line while `vue-tsc` relies on the JavaScript compiler API. A TypeScript 7 upgrade needs a compatible Vue compiler integration, not only a newer CLI.
 

@@ -1,8 +1,8 @@
 # Happydesigns Course
 
-Happydesigns Course is a deterministic toolkit for progressive technical courses. Authors write ordinary Markdown with Comark component syntax; learners read the explanation while an optional project view accumulates the files introduced by each step.
+Happydesigns Course is a deterministic toolkit for progressive technical courses. Authors write ordinary Markdown with Comark component syntax. Learners read the explanation while an optional project view accumulates the files introduced by each step.
 
-The reader provides course navigation, lesson outlines, checkpoints, client-side progress, parameters, and a synchronized code workspace. It deliberately does not own application routes, a Content collection, product workflows, or a backend.
+The reader provides course navigation, lesson outlines, checkpoints, client-side progress, parameters, and a synchronized code workspace. Your application owns the routes, content source, product workflows and backend.
 
 Runtime AI is out of scope. AI tools may assist authors during conversion, but published courses run without model APIs or API keys.
 
@@ -17,34 +17,98 @@ Runtime AI is out of scope. AI tools may assist authors during conversion, but p
 
 ## Requirements
 
-- Node.js 22.22.3+, 24.15+, or 26+ (Node.js 24 LTS recommended)
-- pnpm 11
-- Nuxt 4.6.3+ for hosts; the workspace and playground use Nuxt 4.7.1
-- Nuxt UI 4.13.1+
-- Comark 0.9.2 and Comark Content 0.6.5
+Use Node.js 24.15+ on the 24.x line and pnpm 11 (the workspace pins 11.29.1). The workspace also accepts Node.js 22.22.3+ on 22.x and Node.js 26+. The Nuxt layer supports Nuxt `^4.6.3`. The [standalone example](examples/nuxt-training/package.json) pins Nuxt 4.7.1, Vue 3.5.47, Nuxt UI 4.13.2, Comark 0.10.1 and Comark Content 0.7.0.
 
-## Nuxt quick start
+## Try a complete course
 
-Install the reader and extend its layer:
+Both packages are **0.2.0 candidates**. Build local archives from this checkout to try them together before release. Run these commands from the repository root in a POSIX shell.
 
 ```bash
-pnpm add @happydesigns/course @happydesigns/course-nuxt comark-content@0.4.1 comark@0.7.0 shiki@4.5.0
+pnpm install --frozen-lockfile
+training_app="$(mktemp -d)"
+cp -R examples/nuxt-training/. "$training_app/"
+pnpm --filter @happydesigns/course --filter @happydesigns/course-nuxt pack --out "$training_app/%s.tgz"
+cd "$training_app"
+pnpm install --strict-peer-dependencies
+pnpm dev
 ```
+
+Follow **Open training** on the local Nuxt page. Start the course, change **Team name**, then scroll to the HTML example. Check **I saved the file** and reload. Return to the overview and choose **Continue course** to open the second lesson.
+
+Edit [the first lesson](examples/nuxt-training/content/training/1.prepare.md) in the temporary app. Run `pnpm run content` there in a second terminal, then reload the page. This validates the directory and rebuilds the snapshot. The same step runs automatically before `pnpm dev` and `pnpm build`. With the dev server stopped, run `pnpm typecheck` and `pnpm build` to check the app.
+
+## Minimal Nuxt reader
+
+For an existing [Nuxt 4 app](https://nuxt.com/docs/4.x/guide/going-further/layers), copy both archives to its root. Install the packages the app imports directly, including the Comark Vue renderer for Nuxt's generated imports.
+
+```bash
+pnpm add ./happydesigns-course.tgz ./happydesigns-course-nuxt.tgz @nuxt/ui@4.13.2 tailwindcss@4.3.5 @comark/vue@0.10.1
+```
+
+With pnpm 11, review build-script permissions in your host. The [example policy](examples/nuxt-training/pnpm-workspace.yaml) covers this app's dependencies.
 
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  extends: ["@happydesigns/course-nuxt"]
+  extends: ["@happydesigns/course-nuxt"],
+  compatibilityDate: "2026-08-10",
+  css: ["~/assets/css/main.css"],
+  icon: { fallbackToApi: false },
+  devtools: { enabled: false }
 });
 ```
 
-The application owns its content source and routes. Define a Comark Content instance with the filesystem source, TOC and Shiki plugins; expose its standard `handler(toWebRequest(event))` in a Nitro API route. The [shared content configuration](packages/nuxt/preview/content.ts) and [Nuxt snapshot hook](packages/nuxt/preview/nuxt.config.ts) are the complete reference setup. The hook writes fresh snapshots into Nitro's build directory and bundles them as server assets.
+Follow the [Nuxt UI setup](https://ui.nuxt.com/docs/getting-started/installation/nuxt) for the CSS file and app wrapper. The layer registers the modules.
 
-The shared preview fetches `/api/course-preview/catalog.json` for metadata and checkpoints, and `/api/course-preview/courses/<slug>/data.json` for one course and its lessons. Both are prerendered for static hosting. The generic `useCourseContent().all()` snapshot helper remains available for consumers that need all documents. Pass validated `CoursePage` documents to `CourseReader`; its metadata type is inferred from the shared schema.
+```css
+/* app/assets/css/main.css */
+@import "tailwindcss";
+@import "@nuxt/ui";
+```
 
-The [shared course route](packages/nuxt/preview/app/pages/courses/%5B...slug%5D.vue) is the complete reference adapter.
+```vue
+<!-- app/app.vue -->
+<template>
+  <UApp>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UApp>
+</template>
+```
 
-The preview uses Nuxt page transitions and native anchor scrolling. Reader state prefers a stable `courseId` (for example `abap-platform-rap120`); single-page courses without one fall back to their path (for example `/courses/using-this-tool`). Renaming a path changes that fallback key, so preserve existing course IDs.
+This one-page reader expects a home route at `/`. Visit `/training` to read it. The inline document illustrates the component contract. Author real lessons in Markdown.
+
+```vue
+<!-- app/pages/training.vue -->
+<script setup lang="ts">
+import type { CoursePage } from "@happydesigns/course-nuxt/types";
+
+const course: CoursePage = {
+  path: "/training",
+  title: "First workshop",
+  description: "Get your editor ready.",
+  meta: {},
+  nodes: [["p", {}, "Open a new file and save it as index.html."]]
+};
+</script>
+
+<template>
+  <CourseReader :course="course" :back="{ label: 'Home', to: '/' }" />
+</template>
+```
+
+### Connect Markdown
+
+The [training app](examples/nuxt-training) shows one public course with two lessons. Its [content configuration](examples/nuxt-training/content.mjs) turns Markdown into `server/assets/materials/snapshot.json`. A [Nitro route](examples/nuxt-training/server/api/materials/snapshot.json.get.ts) serves that snapshot for browser navigation and direct server-rendered requests.
+
+The [page adapter](examples/nuxt-training/app/pages/training/%5B...slug%5D.vue) calls `useCourseContent("/api/materials").all()`, which reads `/api/materials/snapshot.json` and validates page metadata. It passes the overview, active page and lessons to `CourseReader`. The base layer adds no routes, sample catalog or API. Bundle file icons for your examples as shown in [nuxt.config.ts](examples/nuxt-training/nuxt.config.ts).
+
+The example sends **all** documents to the browser. Keep it to public material and a single course. For a larger catalog, use a metadata list and load one course at a time. For restricted material, enforce access on the server before returning any documents. See [Comark integration](docs/comark.md) for the reference routes.
+
+## Upgrade from 0.1.x
+
+Move both packages together. After an approved release, pin `@happydesigns/course` and `@happydesigns/course-nuxt` to `0.2.0` in the host and regenerate its lockfile. Until then use the two archives above. Update the host's Nuxt version, Comark imports and snapshots following the [migration checklist](docs/comark.md#upgrade-checklist). Run the CLI on every course directory before rebuilding. Keep course IDs, lesson paths, input IDs, checkpoint IDs and storage prefixes stable to preserve browser progress.
 
 ## Authoring
 
@@ -58,18 +122,18 @@ content/courses/my-course/
   3.verify-the-result.md
 ```
 
-The overview uses `pageType: course`; lessons use `pageType: lesson`, share the same `courseId`, and declare a stable `order`. Course-wide inputs use explicit `{{ $doc.input.<id> }}` bindings. Code steps use the `code-tree-intersection` MDC component, and meaningful outcomes use `course-checkpoint` components with stable IDs. Their order and the lesson progress are derived from the content tree, so checkpoint IDs do not need to be repeated in frontmatter.
+Use one `pageType: course` overview. Every lesson needs `pageType: lesson`, the same `courseId` and a unique nonnegative integer `order`. Course-wide inputs use explicit `{{ $doc.input.<id> }}` bindings. Code steps use the `code-tree-intersection` MDC component, and meaningful outcomes use `course-checkpoint` components with stable IDs. Their order and the lesson progress are derived from the content tree, so checkpoint IDs do not need to be repeated in frontmatter.
 
-The project view derives typed code steps directly from the content tree. Earlier lessons form its baseline; scrolling selects the current lesson's file versions through the active step. Changing a course input updates filenames, displayed code and clipboard text from the original placeholders. Historical lessons do not mount hidden renderers, and Vue components are created only for presentation in the code panel.
+The project view derives typed code steps directly from the content tree. Earlier lessons form its baseline. Scrolling selects the current lesson's file versions through the active step. Changing a course input updates filenames, displayed code and clipboard text from the original placeholders. Historical lessons do not mount hidden renderers, and Vue components are created only for presentation in the code panel.
 
-Published overviews use a Semantic Versioning `version` and a `date` in `YYYY-MM-DD` format. The date identifies when that content version was published and is rendered as “Updated”. Learner progress is keyed by the stable `courseId`; changing metadata alone does not reset it.
+Published overviews use a Semantic Versioning `version` and a `date` in `YYYY-MM-DD` format. The date identifies when that content version was published and is rendered as “Updated”. Learner progress is keyed by the stable `courseId`. Changing metadata alone does not reset it.
 
 See [MDC course format](docs/course-format.md) for the complete contract and [conversion guidelines](docs/conversion-guidelines.md) for source-preserving imports.
 
-Validate authored content with the core CLI:
+Validate the whole course from the installed host so the CLI checks shared inputs and lesson order.
 
 ```bash
-pnpm --filter @happydesigns/course course validate path/to/course
+pnpm exec course validate content/training
 ```
 
 ## Optional brand preview
@@ -80,7 +144,7 @@ For native-brand verification, `ID_BRAND_LAYER` adds an optional generated Nuxt 
 
 ## Configuration
 
-Course capabilities are configured through `@happydesigns/nuxt-variants`. The layer provides defaults, while applications may override presentation behavior in `app.config.ts`:
+Course capabilities are configured through `@happydesigns/nuxt-variants`. The layer provides defaults, while applications may override presentation behavior in `app/app.config.ts`.
 
 ```ts
 export default defineAppConfig({
@@ -95,6 +159,11 @@ export default defineAppConfig({
         courseInputs: { enabled: true }
       }
     },
+    courseProgress: {
+      config: {
+        courseProgress: { storagePrefix: "training-progress" }
+      }
+    },
     courseCodeStage: {
       config: {
         courseCodeStage: { label: "Projektdateien", defaultTreeWidth: 320 }
@@ -104,13 +173,13 @@ export default defineAppConfig({
 });
 ```
 
-Content remains in Markdown. Variants configure structural capabilities and defaults, not individual course data.
+Keep the Markdown independent of these defaults. Changing the progress prefix selects a different browser storage key.
 
 ## Persistence
 
 The default adapter stores progress, parameter values, and reader preferences in browser `localStorage`. Reads and writes fail safely during SSR or when browser storage is unavailable.
 
-Applications can replace persistence without changing course content:
+To replace persistence, provide a synchronous adapter in a parent component’s setup function. Here `myStore` is your application’s storage service.
 
 ```ts
 import type { CourseStorage } from "@happydesigns/course-nuxt/types";
@@ -124,32 +193,37 @@ const storage: CourseStorage = {
 provideCourseStorage(storage);
 ```
 
-Provide the adapter in an ancestor of `CourseReader`. Each provider owns both persistence and the live progress state of its descendant readers. Separate providers stay isolated even when they render the same course; readers without a custom provider share learner progress across routes in the Nuxt application. Product-specific synchronization, accounts, permissions, and conflicts remain application concerns.
+Provide the adapter in an ancestor of `CourseReader`. Each provider owns both persistence and the live progress state of its descendant readers. Separate providers stay isolated even when they render the same course. Readers without a custom provider share learner progress across routes in the Nuxt application. Product-specific synchronization, accounts, permissions, and conflicts remain application concerns.
 
 ## Public surface
+
+Use `@happydesigns/course` for validation in Node. The `@happydesigns/course/reader` entry exposes browser-safe input, relationship, version and date helpers without importing the Markdown parser or Node path validation.
+
+The following entries belong to `@happydesigns/course-nuxt`.
 
 | Export | Use |
 | --- | --- |
 | package root | Nuxt layer used through `extends` |
+| `/preview` | Optional catalog, example routes, content endpoints and preview layout |
+| `/highlighting` | Build-time Shiki transformer for parameterized code |
 | `/schemas` | Source-independent course metadata and variant schemas |
 | `/types` | Course page, input, progress, link, and storage contracts |
 | `/storage` | Default storage implementation and persistence injection helpers |
 
-Reader components and composables under the Nuxt layer are auto-imported by Nuxt. `CourseReader` is the primary supported rendering entry point; smaller components remain composition details unless documented here.
+Reader components and composables under the Nuxt layer are auto-imported by Nuxt. `CourseReader` is the primary supported rendering entry point. Smaller components remain composition details unless documented here.
 
 `CourseReader` also exposes a `body` slot with `{ page, data, components }`. A custom renderer must render the supplied `page.nodes` (already annotated with code-step indices and resolved inputs), pass `data` to its binding context, and register `components` for Course checkpoints and code intersections. Omitting the slot uses Comark’s `MarkdownDocument` and the prose components registered by `@comark/vue/nuxt`.
-
-All regular course routes, the Academy preview, and the core Markdown validator now use Comark. See [Comark integration](docs/comark.md) for deployment details and the remaining inherited UI dependency.
 
 ## Development
 
 ```bash
-pnpm install
-pnpm dev
+pnpm install --frozen-lockfile
 pnpm verify
+pnpm exec playwright install chromium
+pnpm test:consumer
 ```
 
-`pnpm dev` starts the playground. `pnpm verify` runs unit tests, typechecking, all workspace builds, and deterministic example validation.
+Run these commands in the repository root. `pnpm test:consumer` installs both archives outside the workspace and drives the example in development and after building. `pnpm dev` starts the playground. `pnpm verify` runs unit tests, typechecking, all workspace builds, and deterministic example validation.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for repository boundaries, change expectations, and the validation matrix.
 
@@ -158,13 +232,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for repository boundaries, change expecta
 `@happydesigns/course-nuxt/preview` is the optional reference application. It owns
 `/courses`, the course and lesson routes beneath it, their shared header, and the
 `coursePreview` Comark Content source. The playground and Brand Studio both render
-these exact pages. There is no separate Academy interface; the old playground
-`/academy` URL redirects to `/courses`.
+these exact pages. The old playground `/academy` URL redirects to `/courses`.
+
+Use the app wrapper and CSS above. Install the icon sets for the bundled examples in the host. The preview supplies the file-extension mappings.
+
+```bash
+pnpm add @iconify-json/material-icon-theme@1.2.78 @iconify-json/vscode-icons@1.2.105 @iconify-json/simple-icons@1.2.106
+```
 
 ```ts
-export default defineNuxtConfig({
-  extends: ['@happydesigns/course-nuxt/preview']
-})
+// Replace the base layer in nuxt.config.ts
+extends: ["@happydesigns/course-nuxt/preview"]
 ```
 
 The existing RAP120 course, AI-chat tutorial and authoring guide live once in
@@ -180,7 +258,7 @@ brand identity from app config while retaining the same Course navigation and UI
 Normal `/courses` visits use the existing browser-backed learner storage. Within
 Studio (`idPreview=course`), each frame's persistent layout provides an in-memory
 store for progress, parameters and reader preferences. Navigation between catalog
-and lessons keeps that store; original and draft frames never share learner state
+and lessons keeps that store. Original and draft frames never share learner state
 or modify the normal Course application's progress.
 
 Only the optional `/preview` entry adds routes, sample content and Studio metadata.
@@ -194,5 +272,4 @@ When supplying your own content pipeline, pass `courseInputHighlighting()` from
 `@happydesigns/course-nuxt/highlighting` to Comark's Shiki `transformers` option.
 The preview already does this. It keeps Course placeholder punctuation out of the
 language grammar and restores the template text before learner values are inserted.
-Use parameters for identifiers, literal contents or numeric values, not arbitrary
-code fragments; language-changing fragments require highlighting after substitution.
+Use parameters for identifiers, literal contents or numeric values. Language-changing fragments require highlighting after substitution.
