@@ -14,7 +14,9 @@
     "verify": "pnpm test && pnpm typecheck && pnpm build && pnpm validate:examples",
     "validate:examples": "pnpm --filter @happydesigns/course course validate ../nuxt/preview/content/courses/abap-platform-rap120 && pnpm --filter @happydesigns/course course validate ../nuxt/preview/content/courses/how-to-build-an-ai-chat.md && pnpm --filter @happydesigns/course course validate ../nuxt/preview/content/courses/using-this-tool.md",
     "dev": "pnpm --filter @happydesigns/course-playground dev",
-    "test:e2e": "playwright test"
+    "test:e2e": "pnpm test:playground && pnpm test:consumer",
+    "test:playground": "playwright test",
+    "test:consumer": "node test/consumer/check.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

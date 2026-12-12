@@ -1,0 +1,5 @@
+/server/assets/materials/
+/*.tgz
+/.nuxt/
+/.output/
+/node_modules/

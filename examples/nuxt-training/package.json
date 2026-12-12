@@ -1,0 +1,29 @@
+{
+  "name": "nuxt-training",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content": "course validate content/training && comark-content snapshot --output server/assets --no-manifest",
+    "dev": "pnpm run content && nuxt dev",
+    "build": "pnpm run content && nuxt build",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@comark/plugin-shiki": "0.10.1",
+    "@comark/vue": "0.10.1",
+    "@happydesigns/course": "file:./happydesigns-course.tgz",
+    "@happydesigns/course-nuxt": "file:./happydesigns-course-nuxt.tgz",
+    "@iconify-json/vscode-icons": "1.2.105",
+    "@nuxt/ui": "4.13.2",
+    "comark": "0.10.1",
+    "comark-content": "0.7.0",
+    "nuxt": "4.7.1",
+    "tailwindcss": "4.3.5",
+    "vue": "3.5.47",
+    "vue-router": "5.7.1"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.1"
+  }
+}
