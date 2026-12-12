@@ -15,7 +15,7 @@ Before writing or revising a course, read `references/mdc-course-format.md`. Use
 
 The shared reference content lives in `packages/nuxt/preview/content/courses`; both the playground and Studio preview consume it. Consumer applications may own separate sources. Edit Markdown sources, never generated snapshots or `.nuxt` output.
 
-Comark parses the Markdown and its component syntax; highlighting uses `comark/plugins/shiki` in `packages/nuxt/preview/content.ts`. Keep parsing, code-tree snapshots, and metadata compatible with the installed versions. The reader does not require AI services.
+Comark parses the Markdown and its component syntax. Highlighting uses `@comark/plugin-shiki` in `packages/nuxt/preview/content.ts`. Keep parsing, code-tree snapshots, and metadata compatible with the installed versions. The reader does not require AI services.
 
 Use `packages/course/src` schemas for CLI contracts and `packages/nuxt/schemas/traits.ts` for reader metadata. Single-page courses may omit `courseId`; the path then identifies local reader state. Existing IDs should remain stable when moving files.
 
