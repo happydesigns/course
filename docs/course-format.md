@@ -35,7 +35,7 @@ Required lesson frontmatter:
 - `description`: Short lesson summary.
 - `courseId`: The overview's course identifier.
 - `pageType: lesson`: Marks the page as a lesson.
-- `order`: Stable numeric position in the curriculum.
+- `order`: Unique non-negative integer position in the curriculum. Positions may start at zero and include gaps.
 
 Recommended lesson frontmatter:
 
@@ -48,6 +48,12 @@ Optional frontmatter:
 - `navigation`: Whether the course should appear in navigation.
 - `authors`: Author metadata for the reader.
 - `metadata`: Generic metadata for authoring, profiles, or `needsReview` markers.
+
+Run `pnpm exec course validate content/courses/my-course` in the host application.
+Pass one course directory at a time. The CLI checks for one overview, matching
+course IDs, explicit lesson types, unique positions and valid inherited inputs.
+Validating a single lesson file defers checks that need the overview. A standalone
+Markdown page can still use its path as the progress key.
 
 ## Navigation and Progress
 
