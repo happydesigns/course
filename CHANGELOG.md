@@ -12,6 +12,6 @@ This candidate pairs `@happydesigns/course` and `@happydesigns/course-nuxt`. The
 
 ### Reader and authoring
 
-- Browser consumers can import `@happydesigns/course/reader` without loading Node path validation. Existing root exports and the Nuxt storage interface remain available.
+- Browser consumers can import `@happydesigns/course/reader` without loading Node path validation. The public `@happydesigns/course-nuxt/schemas` entry no longer loads Node-only schema adapters in the browser. Existing root exports and the Nuxt storage interface remain available.
 - The project panel follows jumps to the end of a short lesson, including on tall screens. The optional preview now carries its own file icon mappings.
 - The [standalone training app](examples/nuxt-training) validates Markdown, builds a snapshot and serves the same lesson on direct requests and client navigation. Its browser tests cover parameter changes, checkpoints, resume and completion.
