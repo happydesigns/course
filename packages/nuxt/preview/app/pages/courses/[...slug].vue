@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'course-preview', header: false, footer: false, key: route => route.path.replace(/\/+$/, '') || '/' });
-import { resolveNextCourses } from "@happydesigns/course";
+import { resolveNextCourses } from "@happydesigns/course/reader";
 import type { CoursePage } from '../../../../app/types/course';
 const requestFetch = useRequestFetch();
 const route = useRoute();

@@ -1,6 +1,6 @@
 {
   "name": "@happydesigns/course-nuxt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Comark reader layer for progressive technical courses.",
   "type": "module",
   "license": "MIT",
@@ -12,7 +12,7 @@
     ".": "./nuxt.config.ts",
     "./highlighting": "./highlighting.js",
     "./schemas": "./schemas/index.ts",
-    "./storage": "./app/composables/useCourseStorage.ts",
+    "./storage": "./storage.ts",
     "./types": "./app/types/course.ts",
     "./preview": "./preview/nuxt.config.ts"
   },
@@ -21,6 +21,7 @@
     "schemas",
     "highlighting.js",
     "highlighting.d.ts",
+    "storage.ts",
     "nuxt.config.ts",
     "preview"
   ],
@@ -57,7 +58,7 @@
     "vue-tsc": "3.4.1"
   },
   "peerDependencies": {
-    "@happydesigns/course": "^0.1.0",
+    "@happydesigns/course": "^0.2.0",
     "nuxt": "^4.6.3"
   }
 }

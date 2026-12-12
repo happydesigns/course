@@ -1,4 +1,4 @@
-import { refineCourseRelations } from "@happydesigns/course";
+import { refineCourseRelations } from "@happydesigns/course/reader";
 import { z } from "zod";
 import { courseVariantSchemas } from "./traits";
 

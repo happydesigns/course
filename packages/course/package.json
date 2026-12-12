@@ -1,6 +1,6 @@
 {
   "name": "@happydesigns/course",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Generic schema, validation, and CLI for progressive technical courses.",
   "type": "module",
   "license": "MIT",
@@ -16,6 +16,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./reader": {
+      "types": "./dist/reader.d.ts",
+      "default": "./dist/reader.js"
     }
   },
   "files": [

@@ -3,7 +3,7 @@ import {
   CourseNextCoursesSchema,
   CourseInputSchema,
   CourseVersionSchema
-} from "@happydesigns/course";
+} from "@happydesigns/course/reader";
 import { z } from "zod";
 
 const authorSchema = z.object({
