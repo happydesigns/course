@@ -34,6 +34,11 @@ describe("Comark Content against the existing MDC authoring contract", () => {
     expect(steps.map((step) => compact(step.files))).toEqual(extractCourseMarkdownSnapshots(legacy.body).map((step) => compact(step.files)));
     expect(page.data.title).toBe(mdc.metadata?.title);
     expect(getCourseCheckpointIds(page.nodes)).toEqual(getCourseCheckpointIds(legacy.body));
+    if (filename === "1.getting-started.md") {
+      expect(page.nodes).toContainEqual(expect.arrayContaining([
+        "h2", expect.objectContaining({ id: "connect-adt-to-the-abap-system" })
+      ]));
+    }
     for (const step of resolveCourseCodeSteps(steps, { groupId: "XYZ" })) {
       for (const file of step.files) {
         expect(file.path).not.toContain("{{");

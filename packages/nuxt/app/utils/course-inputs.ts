@@ -1,4 +1,4 @@
-import { createCourseInputValueSchema, normalizeCourseInputValue } from "@happydesigns/course";
+import { createCourseInputValueSchema, normalizeCourseInputValue } from "@happydesigns/course/reader";
 import type { CourseInput } from "../types/course";
 
 const COURSE_INPUT_PLACEHOLDER_PATTERN =

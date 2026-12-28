@@ -35,7 +35,7 @@ Required lesson frontmatter:
 - `description`: Short lesson summary.
 - `courseId`: The overview's course identifier.
 - `pageType: lesson`: Marks the page as a lesson.
-- `order`: Stable numeric position in the curriculum.
+- `order`: Unique non-negative integer position in the curriculum. Positions may start at zero and include gaps.
 
 Recommended lesson frontmatter:
 
@@ -48,6 +48,12 @@ Optional frontmatter:
 - `navigation`: Whether the course should appear in navigation.
 - `authors`: Author metadata for the reader.
 - `metadata`: Generic metadata for authoring, profiles, or `needsReview` markers.
+
+Run `pnpm exec course validate content/courses/my-course` in the host application.
+Pass one course directory at a time. The CLI checks for one overview, matching
+course IDs, explicit lesson types, unique positions and valid inherited inputs.
+Validating a single lesson file defers checks that need the overview. A standalone
+Markdown page can still use its path as the progress key.
 
 ## Navigation and Progress
 
@@ -233,7 +239,7 @@ Use `skills/happydesigns-course-author` for AI-assisted conversion from existing
 
 ## Comark Reader
 
-`@happydesigns/course-nuxt` exports `courseCollectionSchema`. Applications use that schema in their own page collection and pass the queried overview, current page, and ordered lessons to `CourseReader`. The package deliberately does not choose a collection name, source glob, route, or URL prefix.
+`@happydesigns/course-nuxt/schemas` exports `courseCollectionSchema`. Applications validate page metadata and pass the overview, current page and ordered lessons to `CourseReader`. The [training example](../examples/nuxt-training) supplies its own source, routes and URL prefix.
 
 The reader resolves the `course` capability with `@happydesigns/nuxt-variants`. Structural features such as course inputs, the synchronized code stage, and the file tree can be configured or disabled through registered variant entries. Individual content remains in Markdown rather than `app.config.ts`.
 

@@ -10,6 +10,29 @@ export default defineNuxtConfig({
   extends: ['..'],
   css: [fileURLToPath(new URL('./app/assets/css/transitions.css', import.meta.url))],
   app: { pageTransition: { name: 'course-page', mode: 'out-in' } },
+  icon: {
+    clientBundle: {
+      icons: [
+        "lucide:square-library",
+        "material-icon-theme:abap",
+        "material-icon-theme:cds",
+        "simple-icons:github",
+        "vscode-icons:file-type-bun",
+        "vscode-icons:file-type-css",
+        "vscode-icons:file-type-dotenv",
+        "vscode-icons:file-type-markdown",
+        "vscode-icons:file-type-npm",
+        "vscode-icons:file-type-nuxt",
+        "vscode-icons:file-type-pnpm",
+        "vscode-icons:file-type-shell",
+        "vscode-icons:file-type-text",
+        "vscode-icons:file-type-typescript",
+        "vscode-icons:file-type-vue",
+        "vscode-icons:file-type-yarn"
+      ],
+      scan: true
+    }
+  },
   hooks: {
     'nitro:config': async (config) => {
       const dir = resolve(config.buildDir!, 'course-preview');
@@ -24,9 +47,10 @@ export default defineNuxtConfig({
       const asset = nitro.options.serverAssets.find(item => item.baseName === "course-preview")!;
       await writeSnapshots(previewContent, { dir: asset.dir });
       const entries = await previewContent.list();
-      nitro.options.prerender.routes.push(...entries.map(file => file.path));
+      const routes = nitro.options.prerender.routes ??= [];
+      routes.push(...entries.map(file => file.path));
       const slugs = new Set(entries.map(file => file.path.split("/")[2]));
-      nitro.options.prerender.routes.push(...[...slugs].map(slug => `/api/course-preview/courses/${slug}/data.json`));
+      routes.push(...[...slugs].map(slug => `/api/course-preview/courses/${slug}/data.json`));
     }
   }
 });

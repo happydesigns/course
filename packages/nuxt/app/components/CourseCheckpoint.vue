@@ -1,17 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { useCourseLabels } from "../composables/useCourseLabels";
 import { useCourseProgress } from "../composables/useCourseProgress";
 
-const props = withDefaults(
-  defineProps<{
-    id: string;
-    title?: string;
-  }>(),
-  {
-    title: "Checkpoint"
-  }
-);
+const props = defineProps<{
+  id: string;
+  title?: string;
+}>();
 
+const label = useCourseLabels();
 const progress = useCourseProgress();
 const localComplete = ref(false);
 const lessonPath = computed(() => progress?.currentLessonPath.value);
@@ -41,7 +38,7 @@ const complete = computed({
     :id="anchorId"
     as="label"
     :for="checkboxId"
-    :title="title"
+    :title="title ?? label('checkpoint')"
     :color="complete ? 'success' : 'neutral'"
     variant="subtle"
     :class="[

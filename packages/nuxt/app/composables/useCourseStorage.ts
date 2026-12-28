@@ -4,8 +4,6 @@ import { inject, provide } from "vue";
 import { provideCourseInputStore } from "./useCourseInputState";
 import { provideCourseProgressStore } from "./useCourseProgressState";
 
-export type { CourseStorage } from "../types/course";
-
 const courseStorageKey: InjectionKey<CourseStorage> = Symbol("course-storage");
 
 export function provideCourseStorage(storage: CourseStorage): void {

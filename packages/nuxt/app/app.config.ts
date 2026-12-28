@@ -3,8 +3,7 @@ export default defineAppConfig({
     courseMetadata: {
       config: {
         courseMetadata: {
-          dateLocale: "en-US",
-          draftLabel: "Draft"
+          dateLocale: "en-US"
         }
       }
     },

@@ -3,14 +3,16 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { comarkContent } from "comark-content/runtime";
+import { createContent } from "comark-content/runtime";
 import snapshot from "comark-content/sources/snapshot";
 import { textContent } from "comark/utils";
 import type { Node } from "comark";
 import { fileURLToPath } from "node:url";
 
 import { createPreviewContent } from "../../packages/nuxt/preview/content";
+import { checkNitro } from "../../test/check-nitro.mjs";
 
+checkNitro(fileURLToPath(new URL("../", import.meta.url)));
 const previewContent = createPreviewContent(fileURLToPath(new URL("../../packages/nuxt/preview/content", import.meta.url)));
 
 // Unit tests alone cannot detect a stale prerender cache. Compare the shipped
@@ -19,7 +21,7 @@ let count = 0;
 for (const [content, endpoint] of [[previewContent, "course-preview"]] as const) {
   await content.init({ partial: false, ignoreCache: true });
   const artifact = JSON.parse(await readFile(new URL("../.output/public/api/" + endpoint + "/snapshot.json", import.meta.url), "utf8"));
-  const shipped = comarkContent({ source: snapshot(artifact) });
+  const shipped = createContent(content.name, { source: snapshot(artifact) });
   for (const entry of await content.list()) {
     const expected = await content.get(entry.path);
     const actual = await shipped.get(entry.path);

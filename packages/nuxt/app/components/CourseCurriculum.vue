@@ -29,7 +29,7 @@ const courseActionLabel = computed(() => {
     return label("review");
   }
 
-  return completedRequiredCount.value > 0 ? label("resume") : label("start");
+  return (progress?.completedRequiredStepCount.value ?? 0) > 0 ? label("resume") : label("start");
 });
 
 function formatDuration(minutes: number): string {

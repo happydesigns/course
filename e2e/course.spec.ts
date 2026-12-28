@@ -4,6 +4,20 @@ const lesson = course + '/getting-started';
 const storageKey = 'course-progress:abap-platform-rap120';
 const checkpoint = '#course-checkpoint-group-id-selected';
 
+test.beforeEach(async ({ context, baseURL }) => {
+  // The sample catalog includes external author avatars. Keep tests on the local build.
+  const origin = new URL(baseURL!).origin;
+  await context.route(url => url.origin !== origin, route => route.abort());
+});
+
+test('static entry and legacy redirects open the catalog under the app base', async ({ page, baseURL }) => {
+  for (const path of ['./', 'academy', 'blog']) {
+    await page.goto(path);
+    await expect(page).toHaveURL(new URL('courses', baseURL).href);
+    await expect(page.getByRole('heading', { name: 'Courses', exact: true })).toBeVisible();
+  }
+});
+
 test('resume preserves the checkpoint anchor across routes and reload', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -14,6 +28,7 @@ test('resume preserves the checkpoint anchor across routes and reload', async ({
   await page.locator('a[href="/course/' + course + '"]').first().click();
   const resume = page.locator('a[href$="#checkpoint-group-id-selected"]').first();
   await expect(resume).toBeVisible();
+  await expect(resume).toHaveAccessibleName('Continue course');
   await resume.click();
   await expect(page).toHaveURL(/getting-started#checkpoint-group-id-selected$/);
   const target = page.locator('#checkpoint-group-id-selected');
