@@ -4,6 +4,11 @@
   "description": "Comark reader layer for progressive technical courses.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/happydesigns/course.git",
+    "directory": "packages/nuxt"
+  },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },

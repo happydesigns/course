@@ -4,6 +4,11 @@
   "description": "Generic schema, validation, and CLI for progressive technical courses.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/happydesigns/course.git",
+    "directory": "packages/course"
+  },
   "engines": {
     "node": ">=22.0.0"
   },
