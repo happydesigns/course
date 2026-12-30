@@ -139,9 +139,28 @@ Run `pnpm docs:generate` after editing a public contract. Review the generated M
 
 ## Documentation
 
+- [Training app](docs/content/1.installation.md) for the packed consumer and learner journey
+- [Reader guide](docs/content/3.reader.md) for routes, snapshot delivery and persistence
 - [README](README.md): installation, integration, configuration, and public surface
 - [MDC course format](docs/course-format.md): authoring contract
 - [Conversion guidelines](docs/conversion-guidelines.md): source-preserving imports
 - [Product vision](docs/product-vision.md): product and ecosystem boundaries
 
 Documentation should describe stable repository behavior. Do not copy Cora's internal policy, schedules, or autonomous workflow rules into this repository.
+
+### Preview the documentation
+
+The private workspace app in `docs` renders the guides and generated reference with Docus and the pinned brand layer. The first preparation needs access to the public brand repository. The app uses local fonts and icons. Neither Course package loads Docus.
+
+Run these commands from the workspace root after installing dependencies. Stop the dev server before typechecking or generating the static site.
+
+```bash
+pnpm docs:prepare
+pnpm docs:dev
+pnpm docs:typecheck
+pnpm docs:build
+```
+
+Use relative Markdown links such as `./3.reader.md` between numbered guide files. GitHub opens the source and Nuxt Content resolves the page route. Follow the training link from the home page and check the guide links, code examples and narrow-screen layout.
+
+`pnpm docs:build` checks the reference before writing `docs/.output/public`. A local build uses a loopback URL for discovery files. Set `NUXT_SITE_URL` to the approved origin for any hosted build. Check the sitemap, social images and raw Markdown against that origin. Static generation and the server typecheck are separate checks. Both must pass before shipping the host.

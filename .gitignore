@@ -5,6 +5,7 @@ packages/nuxt/test/fixtures/runtime/.nuxtrc
 .output/
 dist/
 /playground/dist
+/docs/dist
 coverage/
 .data/
 *.tsbuildinfo
