@@ -1,11 +1,11 @@
-import { comarkContent } from "comark-content/runtime";
+import { createContent, DEFAULT_CONTENT_NAME } from "comark-content/runtime";
 import snapshot from "comark-content/sources/snapshot";
 import { toCoursePage } from "../utils/course-page";
 
-/** Pre-parsed snapshots work with both Nitro and static hosting. */
-export function useCourseContent(basePath = "/api/content") {
+/** A named snapshot must use the same instance name as its producer. */
+export function useCourseContent(basePath = "/api/content", name = DEFAULT_CONTENT_NAME) {
   const requestFetch = useRequestFetch();
-  const content = comarkContent({
+  const content = createContent(name, {
     source: snapshot(() => requestFetch(basePath + "/snapshot.json"))
   });
   return {

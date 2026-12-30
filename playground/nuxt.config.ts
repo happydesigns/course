@@ -1,5 +1,8 @@
 import { readFileSync } from "node:fs";
 
+// Nitro 3 uses the response MIME type to give prerendered redirects an HTML filename.
+const redirectPage = { headers: { "content-type": "text/html; charset=utf-8" } };
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-08-10",
   extends: ["../packages/nuxt/preview", ...(process.env.ID_BRAND_LAYER ? [process.env.ID_BRAND_LAYER] : [])],
@@ -11,33 +14,11 @@ export default defineNuxtConfig({
     previewBuild: process.env.ID_PREVIEW_BUILD === "1"
   }]] : [],
   css: [process.env.ID_BRAND_CSS || "~/assets/css/main.css"],
+  routeRules: { "/": redirectPage, "/academy": redirectPage, "/blog": redirectPage },
   nitro: { prerender: { routes: ["/academy"] } },
   devtools: { enabled: false },
   typescript: {
     strict: true
-  },
-  icon: {
-    clientBundle: {
-      icons: [
-        "lucide:square-library",
-        "material-icon-theme:abap",
-        "material-icon-theme:cds",
-        "simple-icons:github",
-        "vscode-icons:file-type-bun",
-        "vscode-icons:file-type-css",
-        "vscode-icons:file-type-dotenv",
-        "vscode-icons:file-type-markdown",
-        "vscode-icons:file-type-npm",
-        "vscode-icons:file-type-nuxt",
-        "vscode-icons:file-type-pnpm",
-        "vscode-icons:file-type-shell",
-        "vscode-icons:file-type-text",
-        "vscode-icons:file-type-typescript",
-        "vscode-icons:file-type-vue",
-        "vscode-icons:file-type-yarn"
-      ],
-      scan: true
-    }
   },
   vite: {
     server: {

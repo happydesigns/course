@@ -9,7 +9,7 @@ const messages = {
     unspecified: "Not specified", estimated: "Estimated", done: "Completed", hours: "hr",
     review: "Review course", resume: "Continue course", start: "Start course", overview: "Course overview",
     outline: "Course outline", position: "Step {current} of {total}", requiredSteps: "{done} of {total} required steps",
-    updated: "Updated", draft: "Draft", stepDone: "Step completed", markDone: "Mark step complete",
+    updated: "Updated", draft: "Draft", checkpoint: "Checkpoint", stepDone: "Step completed", markDone: "Mark step complete",
     resize: "Resize file tree"
   },
   de: {
@@ -20,7 +20,7 @@ const messages = {
     unspecified: "Keine Angabe", estimated: "ca.", done: "Abgeschlossen", hours: "Std.",
     review: "Kurs wiederholen", resume: "Kurs fortsetzen", start: "Kurs starten", overview: "Kursübersicht",
     outline: "Kursübersicht", position: "Lektion {current} von {total}", requiredSteps: "{done} von {total} Pflichtschritten",
-    updated: "Aktualisiert am", draft: "Entwurf", stepDone: "Lektion abgeschlossen", markDone: "Lektion abschließen",
+    updated: "Aktualisiert am", draft: "Entwurf", checkpoint: "Kontrollpunkt", stepDone: "Lektion abgeschlossen", markDone: "Lektion abschließen",
     resize: "Breite des Dateibaums ändern"
   }
 } as const;

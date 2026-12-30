@@ -1,7 +1,7 @@
 import type { ComputedRef, MaybeRefOrGetter, Ref } from "vue";
 import type { CourseInput, CoursePage } from "../types/course";
 import { computed, onMounted, ref, toValue, watch } from "vue";
-import { courseInputStorageKey, createCourseInputValueSchema, normalizeCourseInputValue } from "@happydesigns/course";
+import { courseInputStorageKey, createCourseInputValueSchema, normalizeCourseInputValue } from "@happydesigns/course/reader";
 import { useCourseInputStore } from "./useCourseInputState";
 import { createCourseInputValues } from "../utils/course-inputs";
 import { useCourseStorage } from "./useCourseStorage";

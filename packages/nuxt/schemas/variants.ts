@@ -1,10 +1,11 @@
-import { defineVariantRegistry } from "@happydesigns/nuxt-variants/schemas";
+import type { VariantRegistryInput } from "@happydesigns/nuxt-variants/schemas";
 
 /**
  * Course capabilities shared by runtime rendering and Comark schemas.
- * Entries describe structural behavior, never individual course content.
+ * Keep the registry data-only. The variants schema adapters use Node's
+ * createRequire and this registry is also exported to browser consumers.
  */
-export const courseVariantRegistry = defineVariantRegistry({
+export const courseVariantRegistry = {
   courseMetadata: {},
   courseInputs: {},
   courseStructure: {},
@@ -26,4 +27,4 @@ export const courseVariantRegistry = defineVariantRegistry({
     ],
     config: {}
   }
-});
+} as const satisfies VariantRegistryInput;

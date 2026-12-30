@@ -2,7 +2,7 @@ import type { Toc } from "comark/plugins/toc";
 import type { MarkdownDocument } from "comark";
 import type { z } from "zod";
 import type { courseCollectionSchema } from "../../schemas/collections";
-import type { CourseInput as CoreCourseInput } from "@happydesigns/course";
+import type { CourseInput as CoreCourseInput } from "@happydesigns/course/reader";
 
 export type CourseAuthor = NonNullable<CoursePage["authors"]>[number];
 

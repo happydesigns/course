@@ -35,7 +35,7 @@ Required lesson frontmatter:
 - `description`: Short lesson summary.
 - `courseId`: The overview's course identifier.
 - `pageType: lesson`: Marks the page as a lesson.
-- `order`: Stable numeric position in the curriculum.
+- `order`: Unique non-negative integer position in the curriculum. Positions may start at zero and include gaps.
 
 Recommended lesson frontmatter:
 
@@ -49,6 +49,15 @@ Optional frontmatter:
 - `authors`: Author metadata for the reader.
 - `metadata`: Generic metadata for authoring, profiles, or `needsReview` markers.
 
+Run `pnpm exec course validate content/courses/my-course` in the host application.
+Pass one course directory at a time. The CLI checks for one overview, matching
+course IDs, explicit lesson types, unique positions and valid inherited inputs.
+Declare inputs on the overview, even when only one lesson uses them. The reader
+reads its parameters from the overview. Directory validation rejects input
+definitions on lessons so they cannot leave unresolved placeholders in code.
+Validating a single lesson file defers checks that need the overview. A standalone
+Markdown page can still use its path as the progress key.
+
 ## Navigation and Progress
 
 Applications query the overview and all pages with the same `courseId`, order lessons by `order`, and pass them to `CourseReader`. The reader composes Nuxt UI's page, aside, content navigation, table-of-contents, progress, slideover, and surrounding-page components. URLs remain normal Nuxt routes, so learners can bookmark, reload, and navigate directly to any lesson.
@@ -60,8 +69,15 @@ Progress is deliberately client-side and product-neutral. The default adapter st
 Use version changes to communicate the scope of a content release:
 
 - Patch: corrections and clarifications that preserve the curriculum.
-- Minor: backward-compatible lesson, checkpoint, or example additions.
+- Minor: compatible additions such as an optional lesson or another example.
 - Major: a substantially redesigned or incompatible curriculum. A major number alone still does not reset progress.
+
+Adding a **required checkpoint** to a completed lesson can change what completion means.
+The overview and resume link initially trust the saved lesson path. Visiting the
+lesson reconciles its checkpoints, and legacy records can retain completion.
+If everyone must repeat the exercise, migrate the affected records in the host
+or use a new `courseId`. Test the upgrade with a saved completion as well as
+with a new learner.
 
 Add a checkpoint where the learner has reached a meaningful, verifiable outcome:
 
@@ -233,7 +249,7 @@ Use `skills/happydesigns-course-author` for AI-assisted conversion from existing
 
 ## Comark Reader
 
-`@happydesigns/course-nuxt` exports `courseCollectionSchema`. Applications use that schema in their own page collection and pass the queried overview, current page, and ordered lessons to `CourseReader`. The package deliberately does not choose a collection name, source glob, route, or URL prefix.
+`@happydesigns/course-nuxt/schemas` exports `courseCollectionSchema`. Applications validate page metadata and pass the overview, current page and ordered lessons to `CourseReader`. The [training example](../examples/nuxt-training) supplies its own source, routes and URL prefix.
 
 The reader resolves the `course` capability with `@happydesigns/nuxt-variants`. Structural features such as course inputs, the synchronized code stage, and the file tree can be configured or disabled through registered variant entries. Individual content remains in Markdown rather than `app.config.ts`.
 
