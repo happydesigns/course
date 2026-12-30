@@ -6,6 +6,14 @@ The reader provides course navigation, lesson outlines, checkpoints, client-side
 
 Runtime AI is out of scope. AI tools may assist authors during conversion, but published courses run without model APIs or API keys.
 
+## Guides
+
+- [Run a two-lesson course](docs/content/1.installation.md) with the packed CLI and Nuxt reader.
+- [Author and validate a lesson](docs/content/2.authoring.md) with a learner input, a file and a checkpoint.
+- [Connect the reader](docs/content/3.reader.md) to a route and try tab-local persistence.
+- [Upgrade from 0.1.x](docs/content/4.upgrade.md) while preserving saved progress.
+- [Check the generated API reference](docs/content/5.reference.md) for props, slots, schemas, exports and defaults.
+
 ## Packages
 
 | Package | Responsibility |
@@ -226,7 +234,7 @@ pnpm exec playwright install chromium
 pnpm test:consumer
 ```
 
-Run these commands in the repository root. `pnpm test:consumer` installs both archives outside the workspace and drives the example in development and after building. `pnpm dev` starts the playground. `pnpm verify` runs unit tests, typechecking, all workspace builds, and deterministic example validation.
+Run these commands in the repository root. `pnpm test:consumer` installs both archives outside the workspace and drives the example in development and after building. `pnpm dev` starts the playground. `pnpm verify` runs unit tests, typechecking, all workspace builds, deterministic example validation and the API reference check.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for repository boundaries, change expectations, and the validation matrix.
 
