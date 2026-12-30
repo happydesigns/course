@@ -61,6 +61,7 @@ The command covers:
 - TypeScript and Nuxt typechecking
 - package and playground builds
 - deterministic validation of the checked-in course examples
+- a freshness check for the generated [Course API](docs/content/5.reference.md)
 
 Pull requests also build the playground under its GitHub Pages base path and run both browser suites. After `pnpm verify`, run the following commands from the repository root in a POSIX shell. For a standalone playground build in a fresh checkout, first run `pnpm --filter @happydesigns/course-nuxt build` to generate the layer's TypeScript configuration.
 
@@ -123,6 +124,10 @@ Nuxt commands run directly through the Nuxt CLI. Stop the dev server before runn
 - Document new package exports in the README.
 - Treat the `CourseReader` props, collection schema, exported types, and storage adapter as compatibility contracts.
 - Avoid exporting internal components solely to make an implementation detail convenient.
+
+Run `pnpm docs:generate` after editing a public contract. Review the generated Markdown alongside the source change. The workspace [generator](scripts/course-reference.mjs) reads the published type entry points, Vue reader props and slots, the content composable, Zod fields and layer defaults. It uses the existing build tools and stays outside both packages.
+
+`pnpm docs:check` rebuilds core and checks for stale Markdown without rewriting it. The reference lists schema fields and required flags. Document cross-file rules, upgrade steps and learner-visible changes in the guides and changelog as well.
 
 ### Course content or conversion
 

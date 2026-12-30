@@ -234,7 +234,7 @@ pnpm exec playwright install chromium
 pnpm test:consumer
 ```
 
-Run these commands in the repository root. `pnpm test:consumer` installs both archives outside the workspace and drives the example in development and after building. `pnpm dev` starts the playground. `pnpm verify` runs unit tests, typechecking, all workspace builds, and deterministic example validation.
+Run these commands in the repository root. `pnpm test:consumer` installs both archives outside the workspace and drives the example in development and after building. `pnpm dev` starts the playground. `pnpm verify` runs unit tests, typechecking, all workspace builds, deterministic example validation and the API reference check.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for repository boundaries, change expectations, and the validation matrix.
 
