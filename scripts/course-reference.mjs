@@ -14,16 +14,17 @@ const reader = "packages/nuxt/app/components/CourseReader.vue";
 const content = "packages/nuxt/app/composables/useCourseContent.ts";
 
 // Follow the published type targets, including re-exports and the JS helper's adjacent declaration.
-function entries(directory) {
+function entries(directory, label) {
   const pkg = JSON.parse(read(join(directory, "package.json")));
   return Object.entries(pkg.exports).map(([key, entry]) => ({
+    title: label + " " + (key === "." ? "root" : key.slice(2)),
     name: pkg.name + key.slice(1),
     path: join(directory, typeof entry === "string" ? entry.replace(/\.js$/, ".d.ts") : entry.types),
     layer: typeof entry === "string" && entry.endsWith("/nuxt.config.ts")
   }));
 }
 
-const packages = [...entries("packages/course"), ...entries("packages/nuxt")];
+const packages = [...entries("packages/course", "Core"), ...entries("packages/nuxt", "Nuxt")];
 const program = ts.createProgram([content, ...packages.filter(item => !item.layer).map(item => item.path)], {
   module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -44,8 +45,8 @@ function exportsOf(path) {
   });
 }
 
-function describeEntry({ name, path, layer }) {
-  const sections = ["### " + code(name)];
+function describeEntry({ title, name, path, layer }) {
+  const sections = ["### " + title, code(name)];
   if (layer) {
     read(path);
     sections.push("Nuxt layer for " + code("extends") + ".");
@@ -131,7 +132,7 @@ const reference = [
   ...packages.map(describeEntry),
   "## Layer defaults",
   "These are the layer's source defaults. The reader gets the overview and outline headings from the Nuxt UI locale. The legacy " + code("overviewLabel") + " and " + code("outlineLabel") + " entries do not override those headings.",
-  "An undated overview also follows the locale unless you set " + code("variants.courseMetadata.config.courseMetadata.draftLabel") + " in " + code("app/app.config.ts") + ".",
+  "An undated overview also follows the locale unless you set " + code("draftLabel") + " in the [course metadata configuration](https://github.com/happydesigns/course/blob/main/README.md#configuration) in " + code("app/app.config.ts") + ".",
   block([read("packages/nuxt/app/app.config.ts").trimEnd()], "ts [app/app.config.ts]")
 ].join("\n\n") + "\n";
 
