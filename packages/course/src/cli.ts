@@ -138,6 +138,9 @@ function directoryIssues(pages: DirectoryPage[], overviews: DirectoryPage[]): st
     if (courseId && metadata.courseId !== courseId) {
       issues.push(`${name} must use courseId: ${courseId} from ${overview.name}.`);
     }
+    if (metadata.inputs?.length) {
+      issues.push(`${name} declares lesson inputs. Move them to ${overview.name} so the reader can resolve them.`);
+    }
     if (metadata.order === undefined) {
       issues.push(`${name} needs a numeric order.`);
       continue;

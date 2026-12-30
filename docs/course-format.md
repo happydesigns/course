@@ -52,6 +52,9 @@ Optional frontmatter:
 Run `pnpm exec course validate content/courses/my-course` in the host application.
 Pass one course directory at a time. The CLI checks for one overview, matching
 course IDs, explicit lesson types, unique positions and valid inherited inputs.
+Declare inputs on the overview, even when only one lesson uses them. The reader
+reads its parameters from the overview. Directory validation rejects input
+definitions on lessons so they cannot leave unresolved placeholders in code.
 Validating a single lesson file defers checks that need the overview. A standalone
 Markdown page can still use its path as the progress key.
 

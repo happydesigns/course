@@ -8,7 +8,7 @@ This candidate pairs `@happydesigns/course` and `@happydesigns/course-nuxt`. The
 
 - Use Nuxt `^4.7.0` and Nuxt UI `^4.13.3`. The playground and training app select Nitro 3.0.26122300 directly. The preview now handles deployments under a path such as `/course/`. The core and layer have no Nitro dependency.
 - The layer registers `@comark/vue/nuxt`. Use Comark 0.11.0 and Comark Content 0.9.1 together. Replace `comarkContent` with `createContent`, register the Markdown plugins explicitly and rebuild snapshots. Pass the instance name to `useCourseContent` for named snapshots. See the [upgrade checklist](docs/comark.md#upgrade-checklist).
-- Directory validation now rejects multiple overviews, missing lesson metadata, mismatched course IDs and duplicate lesson positions. Give each lesson a unique nonnegative `order`. Preserve identifiers and paths when upgrading an existing course.
+- Directory validation now rejects multiple overviews, missing lesson metadata, mismatched course IDs, duplicate lesson positions and lesson-local input definitions. Give each lesson a unique nonnegative `order` and move input definitions to the overview. Keep their IDs and existing lesson paths stable.
 - `pnpm test:e2e` runs the static playground and packed consumer suites. Use `pnpm test:playground` for the static suite alone.
 
 ### Reader and authoring

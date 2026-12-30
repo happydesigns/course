@@ -54,6 +54,11 @@ describe("course validate <directory>", () => {
   });
 
   it.each([
+    [
+      "an input declared only in a lesson that the reader cannot resolve",
+      [overview, `${lesson}\ninputs:\n  - id: group\n    label: Group\n---\nWelcome {{ $doc.input.group }}.`],
+      /1\.lesson\.md.*inputs.*0\.index\.md/
+    ],
     ["missing overview", [lesson], /overview/],
     ["multiple overviews", [overview, overview], /overview.*1\.lesson\.md/],
     ["missing course identity", ["pageType: course", lesson], /0\.index\.md.*courseId/],
