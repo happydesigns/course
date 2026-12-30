@@ -18,7 +18,11 @@
     "test:playground": "playwright test",
     "test:consumer": "node test/consumer/check.mjs",
     "docs:generate": "pnpm --filter @happydesigns/course build && tsx scripts/course-reference.mjs",
-    "docs:check": "pnpm docs:generate --check"
+    "docs:check": "pnpm docs:generate --check",
+    "docs:prepare": "pnpm --filter @happydesigns/course-docs exec nuxt prepare",
+    "docs:dev": "pnpm --filter @happydesigns/course-docs dev",
+    "docs:build": "pnpm docs:check && pnpm --filter @happydesigns/course-docs generate",
+    "docs:typecheck": "pnpm --filter @happydesigns/course-docs typecheck"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
