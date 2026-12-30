@@ -69,8 +69,15 @@ Progress is deliberately client-side and product-neutral. The default adapter st
 Use version changes to communicate the scope of a content release:
 
 - Patch: corrections and clarifications that preserve the curriculum.
-- Minor: backward-compatible lesson, checkpoint, or example additions.
+- Minor: compatible additions such as an optional lesson or another example.
 - Major: a substantially redesigned or incompatible curriculum. A major number alone still does not reset progress.
+
+Adding a **required checkpoint** to a completed lesson can change what completion means.
+The overview and resume link initially trust the saved lesson path. Visiting the
+lesson reconciles its checkpoints, and legacy records can retain completion.
+If everyone must repeat the exercise, migrate the affected records in the host
+or use a new `courseId`. Test the upgrade with a saved completion as well as
+with a new learner.
 
 Add a checkpoint where the learner has reached a meaningful, verifiable outcome:
 
