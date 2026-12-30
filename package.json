@@ -16,7 +16,9 @@
     "dev": "pnpm --filter @happydesigns/course-playground dev",
     "test:e2e": "pnpm test:playground && pnpm test:consumer",
     "test:playground": "playwright test",
-    "test:consumer": "node test/consumer/check.mjs"
+    "test:consumer": "node test/consumer/check.mjs",
+    "docs:generate": "pnpm --filter @happydesigns/course build && tsx scripts/course-reference.mjs",
+    "docs:check": "pnpm docs:generate --check"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

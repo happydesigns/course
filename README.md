@@ -6,6 +6,14 @@ The reader provides course navigation, lesson outlines, checkpoints, client-side
 
 Runtime AI is out of scope. AI tools may assist authors during conversion, but published courses run without model APIs or API keys.
 
+## Guides
+
+- [Run a two-lesson course](docs/content/1.installation.md) with the packed CLI and Nuxt reader.
+- [Author and validate a lesson](docs/content/2.authoring.md) with a learner input, a file and a checkpoint.
+- [Connect the reader](docs/content/3.reader.md) to a route and try tab-local persistence.
+- [Upgrade from 0.1.x](docs/content/4.upgrade.md) while preserving saved progress.
+- [Check the generated API reference](docs/content/5.reference.md) for props, slots, schemas, exports and defaults.
+
 ## Packages
 
 | Package | Responsibility |
