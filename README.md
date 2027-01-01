@@ -23,6 +23,8 @@ Runtime AI is out of scope. AI tools may assist authors during conversion, but p
 
 `@happydesigns/ui` owns shared visual foundations. `@happydesigns/nuxt-variants` owns generic capability resolution. Course-specific navigation, progress, checkpoints, and code-workspace behavior stay in this repository.
 
+The [MIT license](./LICENSE) covers the Course software only. It excludes learning materials and third-party content.
+
 ## Requirements
 
 Use Node.js 24.15+ on the 24.x line and pnpm 11 (the workspace pins 11.29.1). The workspace also accepts Node.js 22.22.3+ on 22.x and Node.js 26+. The Nuxt layer requires Nuxt `^4.7.0`. The authoring CLI works independently of Nuxt and Nitro.
